@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flower Bloom</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(#25335b, #080d20);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+.scene {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  position: absolute;
+  top: 30px;
+  color: #fff0fa;
+  font-size: 23px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px pink;
+}
+
+.flower {
+  position: absolute;
+  bottom: 85px;
+  width: 12px;
+  height: 0;
+  background: #55bd76;
+  border-radius: 20px;
+  transform-origin: bottom;
+  animation: grow 3s forwards;
+}
+
+@keyframes grow {
+  to { height: 150px; }
+}
+
+.center {
+  position: absolute;
+  bottom: 225px;
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  margin-left: -12px;
+  background: #ffcf56;
+  border-radius: 50%;
+  z-index: 3;
+  opacity: 0;
+  animation: appear 1s 3s forwards;
+  box-shadow: 0 0 20px #ffcf56;
+}
+
+.petal {
+  position: absolute;
+  width: 38px;
+  height: 55px;
+  left: 50%;
+  bottom: 225px;
+  margin-left: -19px;
+  background: linear-gradient(#ffb6df, #e85da9);
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: center 55px;
+  opacity: 0;
+  animation: bloom 1s 3s forwards;
+  box-shadow: 0 0 12px #ff83c8;
+}
+
+.p1 { transform: rotate(0deg) scale(0); }
+.p2 { transform: rotate(60deg) scale(0); }
+.p3 { transform: rotate(120deg) scale(0); }
+.p4 { transform: rotate(180deg) scale(0); }
+.p5 { transform: rotate(240deg) scale(0); }
+.p6 { transform: rotate(300deg) scale(0); }
+
+@keyframes bloom {
+  to {
+    opacity: 1;
+    transform: var(--rotation) scale(1);
+  }
+}
+
+.p1 { --rotation: rotate(0deg); }
+.p2 { --rotation: rotate(60deg); }
+.p3 { --rotation: rotate(120deg); }
+.p4 { --rotation: rotate(180deg); }
+.p5 { --rotation: rotate(240deg); }
+.p6 { --rotation: rotate(300deg); }
+
+.leaf {
+  position: absolute;
+  bottom: 140px;
+  left: 50%;
+  width: 48px;
+  height: 24px;
+  background: #65ca82;
+  border-radius: 100% 0 100% 0;
+  opacity: 0;
+  animation: appear 1s 2s forwards;
+}
+
+.leaf.left {
+  margin-left: -50px;
+  transform: rotate(15deg);
+}
+
+.leaf.right {
+  margin-left: 5px;
+  transform: rotate(180deg);
+}
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+.stars {
+  position: absolute;
+  color: white;
+  animation: twinkle 2s infinite alternate;
+}
+
+.s1 { top: 100px; left: 40px; }
+.s2 { top: 150px; right: 40px; }
+.s3 { top: 220px; left: 65px; }
+.s4 { top: 70px; right: 70px; }
+
+@keyframes twinkle {
+  to { opacity: .2; transform: scale(.5); }
+}
+
+.caption {
+  position: absolute;
+  bottom: 25px;
+  color: #ffd9ef;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+  <h1>FLOWER BLOOM</h1>
+
+  <span class="stars s1">✦</span>
+  <span class="stars s2">✧</span>
+  <span class="stars s3">✦</span>
+  <span class="stars s4">✧</span>
+
+  <div class="flower"></div>
+
+  <div class="leaf left"></div>
+  <div class="leaf right"></div>
+
+  <div class="petal p1"></div>
+  <div class="petal p2"></div>
+  <div class="petal p3"></div>
+  <div class="petal p4"></div>
+  <div class="petal p5"></div>
+  <div class="petal p6"></div>
+
+  <div class="center"></div>
+
+  <p class="caption">A LITTLE FLOWER FOR YOU ♡</p>
+</div>
+</body>
+</html>
